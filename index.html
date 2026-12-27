@@ -1387,7 +1387,7 @@ const IMP=new Set(['casa-rosada','cabildo','tortoni','barolo','mercado-san-telmo
 let lang='es',cambio=false,selC=null,selB=null,selL=null,tipo='',paseo=null;
 const est=f=>{const s=f.properties.b===selB;return{color:s?'#9c2a17':'#fdf4da',weight:s?4:1.5,fillColor:COL[f.properties.b],fillOpacity:map.getZoom()>=14.5?.78:.92}};
 const capa=L_.geoJSON(GEO,{style:est,onEachFeature:(f,y)=>y.on('click',e=>{toca(e)||verBarrio(f.properties.b)})}).addTo(map);
-const todo=capa.getBounds();
+const todo=capa.getBounds();{const of=map.fitBounds.bind(map),CORE=[-34.606,-58.405];const casa=o=>{map.invalidateSize({animate:false});const z=map.getBoundsZoom(todo,false,L_.point(16,80));return map.setView(CORE,Math.min(z+1.5,map.getMaxZoom()),o||{animate:false})};map.fitBounds=function(b,o){if(innerWidth<=820&&b===todo)return casa(o);return of(b,o)}}
 /* calles: trazado y nombres del callejero oficial. Cada una: [nombre, anteriores, nombre antiguo en el centro, altura desde, hasta] */
 const CA=CALLES.map(([n,k,m])=>({n:n&&n[0],a:n?n[1]:[],v:n?n[2]:0,h:n?[n[3],n[4]]:[0,0],k,t:m.map(a=>{let x=a[0]-5850000,y=a[1]-3460000;const o=[[x/1e5,y/1e5]];for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/1e5,y/1e5])}const X=o.map(p=>p[0]),Y=o.map(p=>p[1]);o.bb=[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)];return o})}));
 const centro=x=>x>-58.3935,antes=(c,x)=>c.v&&centro(x)?[c.v]:c.a;
@@ -2041,4 +2041,33 @@ document.addEventListener('click',ev=>{if(ev.target.closest('[data-lang]'))setTi
 
 const abre=()=>{const h=location.hash.slice(1);if(by[h]&&h!==selL)verLugar(h)};abre();addEventListener('hashchange',abre);
 new ResizeObserver(()=>map.invalidateSize()).observe($('mapa'));
-}</script></body></html>
+}</script><style id="mapa2css">
+@media(max-width:820px){
+.mw{height:calc(100dvh - var(--hdr,96px))!important;min-height:480px!important;position:relative!important;top:auto!important}
+#ficha{scroll-margin-top:0!important;min-height:0!important}
+header{padding:8px 10px!important;gap:6px 8px!important}
+header h1{font-size:20px!important;line-height:1.05!important;flex:1 1 150px!important;margin:0!important}
+header p{display:none!important}
+header button{min-height:32px!important;min-width:34px!important;padding:0 6px!important;font-size:13px!important}
+header input{height:36px!important;min-height:36px!important;padding:4px 10px!important;font-size:15px!important}
+#pistas{bottom:46px!important;left:8px!important;right:8px;max-width:none!important;flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+#pistas .pista{font-size:12px!important;padding:4px 8px!important;line-height:1.25;border-radius:12px!important;opacity:.93}
+#pistas .pista:not(.subi),.mw .pista:not(.subi){display:none!important}
+.mw.mov #pistas .pista:not(.subi),.mw .pista:not(.subi){display:none!important}
+#bajar{position:absolute;z-index:460;left:50%;bottom:10px;transform:translateX(-50%);border:1px solid #6b401988;border-radius:18px;background:#f9efd6;color:#2e1c0c;font:600 13px Lora,Georgia,serif;padding:6px 14px;box-shadow:0 1px 5px #0006;cursor:pointer}
+}
+@media(min-width:821px){
+#app{grid-template-columns:minmax(0,1fr) 360px!important}
+#pistas .pista{font-size:13.5px!important;padding:6px 10px!important}
+#bajar{display:none}
+}
+</style><script>(function(){function go(){const mw=document.querySelector('.mw'),f=document.getElementById('ficha');if(!mw||!f||document.getElementById('bajar'))return;
+const b=document.createElement('button');b.id='bajar';b.type='button';
+const T={es:'▼ Ver la información',en:'▼ See the details',pt:'▼ Ver as informações'};
+const set=()=>{const l=(document.documentElement.lang||'es').slice(0,2);b.textContent=T[l]||T.es};set();
+new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();f.scrollIntoView({behavior:'smooth',block:'start'})});
+['mousedown','touchstart','pointerdown','dblclick','wheel'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+mw.appendChild(b);const hd=document.querySelector('header'),fh=()=>{if(hd)document.documentElement.style.setProperty('--hdr',hd.offsetHeight+'px')};fh();addEventListener('resize',fh);setTimeout(()=>{try{window.dispatchEvent(new Event('resize'))}catch(e){}},300)}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
+})()</script></body></html>
