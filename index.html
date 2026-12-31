@@ -706,7 +706,24 @@ a{color:light-dark(#6b4019,#9dbcff)}
 .carfil{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.carfil button{flex:0 0 auto;width:auto;min-width:0;white-space:nowrap;padding:6px 12px;border-radius:16px;border:1px solid #b08a4a;background:#fbf3df;font:inherit;font-size:.92em;cursor:pointer}.tgfil button[aria-pressed=true]{background:#9b1b30;color:#fff;border-color:#9b1b30}.carh{margin:14px 0 18px;border-top:1px solid rgba(0,0,0,.12);padding-top:10px}.carh h3{margin:4px 0 6px}.carh h3 small{font-weight:400;opacity:.7}.carm{font-size:.92em}.carf img{max-height:340px;object-fit:contain}.tgap{font-style:italic;margin:0 0 4px}#tgq{width:100%;box-sizing:border-box;padding:8px;font:inherit}.cart{width:100%;border-collapse:collapse;font-size:.92em;margin:8px 0}.cart td{border-bottom:1px solid rgba(0,0,0,.1);padding:5px 6px;text-align:left;vertical-align:top}.cart td:first-child{white-space:nowrap;font-weight:600;width:3.2em}.tgtab tr.tgs b::after{content:" ★";color:#9b1b30}.tgl{list-style:none;padding:0;margin:6px 0}.tgr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.1)}.tgr img,.tgsin{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:none;background:#efe3c4}.tgsin{display:flex;align-items:center;justify-content:center;font-size:22px;color:#9b1b30}.tgr p{margin:2px 0 0;font-size:.9em}.tgr small{opacity:.75}.tgr.tgs b::after{content:" ★";color:#9b1b30}
 #pistas .cruza{background:#1f5f8b!important}.esotro{background:rgba(31,95,139,.07);border-radius:8px;padding:10px}.esfil button[aria-pressed=true]{background:#1f5f8b;color:#fff;border-color:#1f5f8b}.esh{margin:16px 0 4px;color:#1f5f8b}.esl{list-style:none;padding:0;margin:0}.esl li{padding:7px 0;border-bottom:1px solid rgba(0,0,0,.1)}.esl small{display:block;opacity:.8;margin-top:2px}.esx{color:#1f5f8b;font-weight:700}.esir{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:18px;background:#1f5f8b;color:#fff!important;text-decoration:none;font-weight:600}
 .viaic{background:none;border:0}.viaic span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#fff7e6;border:2px solid #3b2414;box-shadow:0 1px 4px #0006;font-size:15px}.viaic.on span{box-shadow:0 0 0 4px #ffd23e,0 1px 4px #0008;font-size:20px}.vial .viaic{width:30px;height:30px;flex:none;display:inline-block}.vial button{display:flex;gap:10px;align-items:center;text-align:left}.vial small{display:block;font-size:12px;opacity:.8;line-height:1.3}.viaic.tv span{border-color:#7a1f1f;background:#fff0ee}.viaf{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.viaf button{padding:6px 12px;border-radius:16px;border:1px solid #3b2414;background:#fff7e6;cursor:pointer;font:inherit}.viaf button.on{background:#3b2414;color:#fff7e6}.vial .vsep h3{margin:14px 0 4px;font-size:16px}
-</style></head><body>
+</style><script>var VIDS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];</script>
+<style id="vidcss">
+#vidbox{position:fixed;z-index:5000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);background:var(--bg);color:var(--ink);border:2px solid var(--rojo);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.45);overflow:hidden;font:inherit}
+#vidbox[hidden]{display:none}
+#vidbox .vh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--campo);border-bottom:1px solid var(--linea)}
+#vidbox .vh b{font-size:.78rem;letter-spacing:.12em;background:var(--rojo);color:#fff;padding:3px 8px;border-radius:4px}
+#vidbox .vh span{flex:1;font-weight:700;line-height:1.2}
+#vidbox .vh small{display:block;font-weight:400;opacity:.8}
+#vidbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#vidbox .vp{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px}
+#vidbox button{min-height:40px;border-radius:6px;border:2px solid var(--azul);background:none;color:inherit;font-weight:600;padding:0 12px;cursor:pointer}
+#vidbox #vidx{border:0;font-size:1.6rem;line-height:1;padding:0 6px;min-height:36px}
+#vidbox #vids{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.cvl{display:flex;align-items:center;border-top:1px solid var(--linea)}.lst .cvl>button[data-com]{flex:1 1 auto;width:auto;min-width:0;border-top:0}
+.lst .vidb,.vidb{width:auto;min-height:36px;flex:none;margin:6px 0 6px 6px;border:2px solid var(--rojo);border-radius:6px;background:none;color:var(--rojo);font-weight:700;font-size:.8rem;padding:0 10px;cursor:pointer;white-space:nowrap}
+.chapa .vidb{margin:8px 0 0;min-height:40px}
+</style>
+</head><body>
 
 <style>
 header{background:var(--azul);color:#fff;padding:14px max(16px,2.2vw);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
@@ -1469,7 +1486,7 @@ const barDe=(x,y)=>(GEO.features.find(f=>rings(f.geometry).some(r=>inside(x,y,r)
 const coLy=c=>capa.getLayers().filter(y=>String(y.feature.properties.c)===String(c));
 function comunas(){calla();selCo=null;vista=comunas;paseo=selL=selB=selC=null;pone('com');traza();map.fitBounds(todo,{paddingTopLeft:[8,chico()?58:14],paddingBottomRight:[8,22],animate:!calm});const v=COMT[lang]||COMT.es;
  const ks=Object.keys(COB).sort((a,b)=>a-b);
- ap.innerHTML=`<div class="pad"><button class="vol" data-v="">${U().vol}</button><div class="chapa"><h2>${v.t}</h2></div><p>${v.i}</p><ul class="lst">${ks.map(c=>`<li><button data-com="${c}"><b>${v.co} ${c}</b><small>${esc(lis(COB[c].map(b=>B[b][0]).sort((a,b)=>a.localeCompare(b,'es'))))}</small></button></li>`).join('')}</ul></div>`;sube()}
+ ap.innerHTML=`<div class="pad"><button class="vol" data-v="">${U().vol}</button><div class="chapa"><h2>${v.t}</h2></div><p>${v.i}</p><ul class="lst">${ks.map(c=>`<li class="cvl"><button data-com="${c}"><b>${v.co} ${c}</b><small>${esc(lis(COB[c].map(b=>B[b][0]).sort((a,b)=>a.localeCompare(b,'es'))))}</small></button>${VIDS.includes(+c)?`<button class="vidb" data-vid="${c}" aria-label="Video de la comuna ${c}">▶ Video</button>`:''}</li>`).join('')}</ul></div>`;sube()}
 function verComuna(c,mueve=true){calla();vista=()=>verComuna(c,false);paseo=selL=selB=selC=null;selCo=String(c);pone('com');selCo=String(c);pinta();traza();const v=COMT[lang]||COMT.es,bs=COB[selCo]||[],en=b=>bs.includes(b);
  const ly=coLy(c);ly.forEach(y=>y.bringToFront());if(mueve&&ly.length){let bb=ly[0].getBounds();for(const y of ly)bb.extend(y.getBounds());map.fitBounds(bb,{padding:[20,20],animate:!calm})}
  const vis=new Set,uno=(k,x)=>vis.has(k)?'':(vis.add(k),x);
@@ -1478,7 +1495,7 @@ function verComuna(c,mueve=true){calla();vista=()=>verComuna(c,false);paseo=selL
  const cm=COMI.filter(s=>en(HM[s.m].b)).sort((p,q)=>p.n.localeCompare(q.n,'es')).map(s=>uno('s'+s.i,btC(s))).join('');
  const ci=(typeof CIN!=='undefined'?CIN:[]).map((e,k)=>[e,k]).filter(([e])=>en(e._b??=barDe(e.x,e.y))).sort((p,q)=>p[0].n.localeCompare(q[0].n,'es')).map(([e,k])=>uno('c'+k,`<li><button data-cin="${k}"><b>${esc(e.n)}</b><small>${esc([cinAn(e),e.d].filter(Boolean).join(' · '))}</small></button></li>`)).join('');
  const sec=(h,x)=>x?`<h3>${h}</h3><ul class="lst">${x}</ul>`:'';
- ap.innerHTML=`<div class="pad"><button class="vol" data-t="com">${v.vol}</button><div class="chapa"><h2>${v.co} ${selCo}</h2><span>${esc(lis(bs.map(b=>B[b][0])))}</span></div><h3>${v.bar}</h3><ul class="lst">${bs.map(b=>`<li><button data-b="${b}"><b>${B[b][0]}</b></button></li>`).join('')}</ul>${sec(v.lug,lu_)}${sec(v.an,an)}${sec(v.cm,cm)}${sec(v.ci,ci)}${lu_||an||cm||ci?'':`<p>${v.nada}</p>`}</div>`;sube()}
+ ap.innerHTML=`<div class="pad"><button class="vol" data-t="com">${v.vol}</button><div class="chapa"><h2>${v.co} ${selCo}</h2><span>${esc(lis(bs.map(b=>B[b][0])))}</span>${VIDS.includes(+selCo)?`<button class="vidb" data-vid="${selCo}">▶ Ver el video de la comuna</button>`:''}</div><h3>${v.bar}</h3><ul class="lst">${bs.map(b=>`<li><button data-b="${b}"><b>${B[b][0]}</b></button></li>`).join('')}</ul>${sec(v.lug,lu_)}${sec(v.an,an)}${sec(v.cm,cm)}${sec(v.ci,ci)}${lu_||an||cm||ci?'':`<p>${v.nada}</p>`}</div>`;sube()}
 function pinta(){pintaA();pintaAg();pintaC();const z=map.getZoom();capa.setStyle(est);
  for(const y of capa.getLayers()){const ok=z>=14.9?false:z>=12.4||(z>=11.2&&y.ar>4.2);ok?y.nm.addTo(nomb):nomb.removeLayer(y.nm)}
  const w=ids();
@@ -2026,6 +2043,8 @@ async function resumen(s,ok){const k=HIST.K[s.n],P=HIST.P[HIST.U[s.n]],w=s.w?[s.
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,i=t.id,va=()=>$('app').scrollIntoView({behavior:calm?'auto':'smooth'});
  if(d.lang){pon(d.lang);return}
+ if(d.vid){abreVid(d.vid);return}
+ if(t.closest('#vidbox'))return;
  if(i==='azar'){const c=L.filter(l=>l.f&&!visto.has(l.id)),a=c.length?c:L;paseo=null;verLugar(a[Math.random()*a.length|0].id)}
  else if(i==='cerca')cerca();else if(i==='verimp')imperdibles();else if(i==='verplan')verPlan();
  else if(i==='oir')habla(by[selL],t);
@@ -2128,4 +2147,22 @@ function go(){let Lf=null;try{Lf=L_}catch(e){}const M=window.__map;if(!M||!Lf)re
   m.bindPopup(()=>`<div class="fc-pop"><b>${T().est} ${s.n}</b>${s.d?`<br><em>${T().sin}</em>`:''}${s.l.map(k=>`<br><i style="background:${COL[k]||'#757575'}"></i>${nm(k)}`).join('')}<br><small>${T().fu}</small></div>`);m.addTo(G)}
  G.addTo(M);const ct=M.getContainer(),zz=()=>ct.classList.toggle('fc-lo',M.getZoom()<14.5);M.on('zoomend',zz);zz();
  const B=Lf.control({position:'topright'});B.onAdd=()=>{const b=Lf.DomUtil.create('button','fc-btn');b.type='button';b.textContent='🚆 '+T().tr;Lf.DomEvent.disableClickPropagation(b);b.onclick=()=>{if(M.hasLayer(G)){M.removeLayer(G);b.classList.add('off')}else{G.addTo(M);b.classList.remove('off')}b.textContent='🚆 '+T().tr};return b};B.addTo(M)}
-if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})()</script><!--fc--></body></html>
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})()</script><!--fc--><div id="vidbox" hidden role="dialog" aria-label="Video"><div class="vh"><b>VIDEO</b><span id="vidt"></span><button id="vidx" aria-label="Cerrar">×</button></div><video id="vidv" playsinline controls preload="none"></video><div class="vp"><button id="vids" hidden>🔊 Activar sonido</button><button id="vidm">Ver la comuna en el mapa</button><button id="vido">▶ Otra comuna</button></div></div>
+<script>
+/* Videos en dron de las comunas */
+let vidC=null;
+function abreVid(c,auto){c=+c;if(!VIDS.includes(c))return;vidC=c;const bx=document.getElementById('vidbox'),v=document.getElementById('vidv'),sb=document.getElementById('vids');
+ let bs='';try{bs=lis(COB[c].map(b=>B[b][0]).sort((a,b)=>a.localeCompare(b,'es')))}catch(e){}
+ document.getElementById('vidt').innerHTML='Comuna '+c+(bs?'<small>'+esc(bs)+'</small>':'');
+ v.onerror=()=>{if(v.src.includes('/videos/')){v.src='comuna-'+c+'.mp4';v.play().catch(()=>{v.muted=true;sb.hidden=false;v.play().catch(()=>{})})}};v.src='videos/comuna-'+c+'.mp4';bx.hidden=false;sb.hidden=true;v.muted=false;
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;sb.hidden=false;v.play().catch(()=>{})})}
+function cierraVid(){const v=document.getElementById('vidv');v.pause();v.removeAttribute('src');v.load();document.getElementById('vidbox').hidden=true}
+document.getElementById('vidx').onclick=cierraVid;
+document.getElementById('vids').onclick=()=>{const v=document.getElementById('vidv');v.muted=false;v.volume=1;v.play().catch(()=>{});document.getElementById('vids').hidden=true};
+document.getElementById('vidm').onclick=()=>{const c=vidC;cierraVid();try{verComuna(String(c))}catch(e){}};
+document.getElementById('vido').onclick=()=>{const o=VIDS.filter(x=>x!==vidC);abreVid(o[Math.random()*o.length|0])};
+document.getElementById('vidv').addEventListener('volumechange',e=>{if(!e.target.muted)document.getElementById('vids').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('vidbox').hidden)cierraVid()});
+setTimeout(()=>abreVid(VIDS[Math.random()*VIDS.length|0],true),900);
+</script>
+</body></html>
